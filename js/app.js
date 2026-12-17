@@ -1,6 +1,10 @@
 const statusElement = document.getElementById('status');
 const tableElement = document.getElementById('products-table');
 const tableBody = document.getElementById('products-body');
+const summaryElement = document.getElementById('summary');
+const summaryCount = document.getElementById('summary-count');
+const summaryReorder = document.getElementById('summary-reorder');
+const summaryValue = document.getElementById('summary-value');
 
 let products = [];
 
@@ -71,11 +75,22 @@ function renderTable(productsToShow) {
   tableElement.hidden = false;
 }
 
+function renderSummary(productsToShow) {
+  const reorderCount = productsToShow.filter(product => product.needsReorder()).length;
+  const totalStockValue = productsToShow.reduce((sum, product) => sum + product.stockValue, 0);
+
+  summaryCount.textContent = String(productsToShow.length);
+  summaryReorder.textContent = String(reorderCount);
+  summaryValue.textContent = totalStockValue.toFixed(2);
+  summaryElement.hidden = false;
+}
+
 async function init() {
   showLoading();
   try {
     products = await fetchProducts();
     hideStatus();
+    renderSummary(products);
     renderTable(products);
   } catch (error) {
     console.error(error);
