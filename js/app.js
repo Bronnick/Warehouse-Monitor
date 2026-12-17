@@ -1,4 +1,6 @@
 const statusElement = document.getElementById('status');
+const tableElement = document.getElementById('products-table');
+const tableBody = document.getElementById('products-body');
 
 let products = [];
 
@@ -27,11 +29,54 @@ function hideStatus() {
   statusElement.replaceChildren();
 }
 
+function createCell(text, className) {
+  const cell = document.createElement('td');
+  cell.textContent = text;
+  if (className) {
+    cell.className = className;
+  }
+  return cell;
+}
+
+function getStatusText(product) {
+  if (product.needsReorder()) {
+    return 'Needs reorder';
+  }
+  if (product.discontinued) {
+    return 'Discontinued';
+  }
+  return 'OK';
+}
+
+function createRow(product) {
+  const row = document.createElement('tr');
+
+  if (product.needsReorder()) {
+    row.className = 'needs-reorder';
+  }
+
+  row.append(
+    createCell(product.name),
+    createCell(product.categoryName),
+    createCell(product.supplierName),
+    createCell(product.unitPrice.toFixed(2), 'number'),
+    createCell(String(product.unitsInStock), 'number'),
+    createCell(getStatusText(product))
+  );
+  return row;
+}
+
+function renderTable(productsToShow) {
+  tableBody.replaceChildren(...productsToShow.map(createRow));
+  tableElement.hidden = false;
+}
+
 async function init() {
   showLoading();
   try {
     products = await fetchProducts();
     hideStatus();
+    renderTable(products);
   } catch (error) {
     console.error(error);
     showError();
