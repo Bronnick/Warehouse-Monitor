@@ -23,9 +23,16 @@ const FILTERS_STORAGE_KEY = 'warehouse-monitor-filters';
 let products = [];
 
 function showLoading() {
+  const spinner = document.createElement('span');
+  spinner.className = 'spinner';
+  spinner.setAttribute('aria-hidden', 'true');
+
+  const text = document.createElement('p');
+  text.textContent = 'Loading...';
+
   statusElement.hidden = false;
-  statusElement.className = 'status';
-  statusElement.textContent = 'Loading...';
+  statusElement.className = 'status status-loading';
+  statusElement.replaceChildren(spinner, text);
 }
 
 function showError() {
