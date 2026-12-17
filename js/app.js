@@ -28,7 +28,7 @@ function showLoading() {
 
 function showError() {
   const message = document.createElement('p');
-  message.textContent = 'Could not load products. Try again later.';
+  message.textContent = 'Could not load products. Check internet connection and try again later.';
 
   const retryButton = document.createElement('button');
   retryButton.type = 'button';
