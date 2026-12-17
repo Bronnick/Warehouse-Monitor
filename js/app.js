@@ -1,6 +1,7 @@
 const statusElement = document.getElementById('status');
 const tableElement = document.getElementById('products-table');
 const tableBody = document.getElementById('products-body');
+const emptyMessage = document.getElementById('empty-message');
 const summaryElement = document.getElementById('summary');
 const summaryCount = document.getElementById('summary-count');
 const summaryReorder = document.getElementById('summary-reorder');
@@ -82,8 +83,11 @@ function createRow(product) {
 }
 
 function renderTable(productsToShow) {
+  const hasProducts = productsToShow.length > 0;
+
   tableBody.replaceChildren(...productsToShow.map(createRow));
-  tableElement.hidden = false;
+  tableElement.hidden = !hasProducts;
+  emptyMessage.hidden = hasProducts;
 }
 
 function renderSummary(productsToShow) {
