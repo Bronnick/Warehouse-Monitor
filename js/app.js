@@ -5,6 +5,8 @@ const summaryElement = document.getElementById('summary');
 const summaryCount = document.getElementById('summary-count');
 const summaryReorder = document.getElementById('summary-reorder');
 const summaryValue = document.getElementById('summary-value');
+const controlsElement = document.getElementById('controls');
+const categoryFilter = document.getElementById('category-filter');
 
 let products = [];
 
@@ -85,17 +87,52 @@ function renderSummary(productsToShow) {
   summaryElement.hidden = false;
 }
 
+function createOption(value, text) {
+  const option = document.createElement('option');
+  option.value = value;
+  option.textContent = text;
+  return option;
+}
+
+function populateCategoryFilter(allProducts) {
+  const categoryNames = [...new Set(allProducts.map(product => product.categoryName))]
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b));
+
+  categoryFilter.replaceChildren(
+    createOption('', 'All categories'),
+    ...categoryNames.map(name => createOption(name, name))
+  );
+  controlsElement.hidden = false;
+}
+
+function getVisibleProducts() {
+  const selectedCategory = categoryFilter.value;
+  if (!selectedCategory) {
+    return products;
+  }
+  return products.filter(product => product.categoryName === selectedCategory);
+}
+
+function render() {
+  const visibleProducts = getVisibleProducts();
+  renderSummary(visibleProducts);
+  renderTable(visibleProducts);
+}
+
 async function init() {
   showLoading();
   try {
     products = await fetchProducts();
     hideStatus();
-    renderSummary(products);
-    renderTable(products);
+    populateCategoryFilter(products);
+    render();
   } catch (error) {
     console.error(error);
     showError();
   }
 }
+
+categoryFilter.addEventListener('change', render);
 
 init();
