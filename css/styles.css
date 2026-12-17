@@ -159,3 +159,134 @@ button:hover {
   background-color: #ffffff;
   color: #52606d;
 }
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .page-header {
+    padding: 12px 16px;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls label {
+    font-size: 0.8rem;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .summary {
+    gap: 8px;
+  }
+
+  .summary p {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .summary strong {
+    font-size: 1rem;
+  }
+
+  .products-table thead {
+    display: none;
+  }
+
+  .products-table,
+  .products-table tbody {
+    display: block;
+    border: none;
+    background-color: transparent;
+  }
+
+  .products-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    grid-template-areas:
+      "name name name"
+      "category supplier supplier"
+      "price stock status";
+    gap: 6px 12px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border: 1px solid #d9dee3;
+    border-radius: 8px;
+    background-color: #ffffff;
+  }
+
+  .products-table tr.needs-reorder {
+    background-color: #fff3b0;
+  }
+
+  .products-table td,
+  .products-table .number {
+    min-width: 0;
+    padding: 0;
+    border: none;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .products-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.7rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #7b8794;
+  }
+
+  .products-table td[data-label="Name"] {
+    grid-area: name;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .products-table td[data-label="Name"]::before {
+    display: none;
+  }
+
+  .products-table td[data-label="Category"] {
+    grid-area: category;
+  }
+
+  .products-table td[data-label="Supplier"] {
+    grid-area: supplier;
+  }
+
+  .products-table td[data-label="Price"] {
+    grid-area: price;
+  }
+
+  .products-table td[data-label="Stock"] {
+    grid-area: stock;
+  }
+
+  .products-table td[data-label="Status"] {
+    grid-area: status;
+  }
+}

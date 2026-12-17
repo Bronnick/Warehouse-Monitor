@@ -45,8 +45,9 @@ function hideStatus() {
   statusElement.replaceChildren();
 }
 
-function createCell(text, className) {
+function createCell(label, text, className) {
   const cell = document.createElement('td');
+  cell.dataset.label = label;
   cell.textContent = text;
   if (className) {
     cell.className = className;
@@ -72,12 +73,12 @@ function createRow(product) {
   }
 
   row.append(
-    createCell(product.name),
-    createCell(product.categoryName),
-    createCell(product.supplierName),
-    createCell(product.unitPrice.toFixed(2), 'number'),
-    createCell(String(product.unitsInStock), 'number'),
-    createCell(getStatusText(product))
+    createCell('Name', product.name),
+    createCell('Category', product.categoryName),
+    createCell('Supplier', product.supplierName),
+    createCell('Price', product.unitPrice.toFixed(2), 'number'),
+    createCell('Stock', String(product.unitsInStock), 'number'),
+    createCell('Status', getStatusText(product))
   );
   return row;
 }
