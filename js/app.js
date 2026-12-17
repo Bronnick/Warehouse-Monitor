@@ -7,6 +7,7 @@ const summaryReorder = document.getElementById('summary-reorder');
 const summaryValue = document.getElementById('summary-value');
 const controlsElement = document.getElementById('controls');
 const categoryFilter = document.getElementById('category-filter');
+const searchInput = document.getElementById('search-input');
 
 let products = [];
 
@@ -107,11 +108,14 @@ function populateCategoryFilter(allProducts) {
 }
 
 function getVisibleProducts() {
+  const query = searchInput.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
-  if (!selectedCategory) {
-    return products;
-  }
-  return products.filter(product => product.categoryName === selectedCategory);
+
+  return products.filter(product => {
+    const matchesSearch = product.name.toLowerCase().includes(query);
+    const matchesCategory = !selectedCategory || product.categoryName === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
 }
 
 function render() {
@@ -133,6 +137,7 @@ async function init() {
   }
 }
 
+searchInput.addEventListener('input', render);
 categoryFilter.addEventListener('change', render);
 
 init();
