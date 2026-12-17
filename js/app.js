@@ -8,6 +8,14 @@ const summaryValue = document.getElementById('summary-value');
 const controlsElement = document.getElementById('controls');
 const categoryFilter = document.getElementById('category-filter');
 const searchInput = document.getElementById('search-input');
+const sortSelect = document.getElementById('sort-select');
+
+const sortComparators = {
+  'price-asc': (a, b) => a.unitPrice - b.unitPrice,
+  'price-desc': (a, b) => b.unitPrice - a.unitPrice,
+  'stock-asc': (a, b) => a.unitsInStock - b.unitsInStock,
+  'stock-desc': (a, b) => b.unitsInStock - a.unitsInStock,
+};
 
 let products = [];
 
@@ -111,11 +119,17 @@ function getVisibleProducts() {
   const query = searchInput.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
 
-  return products.filter(product => {
+  const filteredProducts = products.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(query);
     const matchesCategory = !selectedCategory || product.categoryName === selectedCategory;
     return matchesSearch && matchesCategory;
   });
+
+  const comparator = sortComparators[sortSelect.value];
+  if (comparator) {
+    filteredProducts.sort(comparator);
+  }
+  return filteredProducts;
 }
 
 function render() {
@@ -139,5 +153,6 @@ async function init() {
 
 searchInput.addEventListener('input', render);
 categoryFilter.addEventListener('change', render);
+sortSelect.addEventListener('change', render);
 
 init();
