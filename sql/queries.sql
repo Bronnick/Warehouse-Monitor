@@ -12,8 +12,7 @@ INNER JOIN Categories c ON c.CategoryID = p.CategoryID
 WHERE c.CategoryName = 'Seafood'
 ORDER BY p.ProductName;
 
--- Назва товару, назва категорії, назва і країна постачальника для товарів, що потребують
--- дозамовлення .
+-- Назва товару, назва категорії, назва і країна постачальника для товарів, що потребують дозамовлення
 SELECT p.ProductName, c.CategoryName, s.CompanyName, s.Country
 FROM Products p
 LEFT JOIN Categories c ON c.CategoryID = p.CategoryID
