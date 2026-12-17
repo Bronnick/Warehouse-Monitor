@@ -18,6 +18,8 @@ const sortComparators = {
   'stock-desc': (a, b) => b.unitsInStock - a.unitsInStock,
 };
 
+const FILTERS_STORAGE_KEY = 'warehouse-monitor-filters';
+
 let products = [];
 
 function showLoading() {
@@ -143,12 +145,59 @@ function render() {
   renderTable(visibleProducts);
 }
 
+function saveFilters() {
+  const filters = {
+    search: searchInput.value,
+    category: categoryFilter.value,
+    sort: sortSelect.value,
+  };
+
+  try {
+    localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function loadFilters() {
+  try {
+    return JSON.parse(localStorage.getItem(FILTERS_STORAGE_KEY)) ?? {};
+  } catch (error) {
+    console.error(error);
+    return {};
+  }
+}
+
+function hasOption(select, value) {
+  return [...select.options].some(option => option.value === value);
+}
+
+function restoreFilters() {
+  const filters = loadFilters();
+
+  if (typeof filters.search === 'string') {
+    searchInput.value = filters.search;
+  }
+  if (hasOption(categoryFilter, filters.category)) {
+    categoryFilter.value = filters.category;
+  }
+  if (hasOption(sortSelect, filters.sort)) {
+    sortSelect.value = filters.sort;
+  }
+}
+
+function handleFiltersChange() {
+  saveFilters();
+  render();
+}
+
 async function init() {
   showLoading();
   try {
     products = await fetchProducts();
     hideStatus();
     populateCategoryFilter(products);
+    restoreFilters();
     render();
   } catch (error) {
     console.error(error);
@@ -156,8 +205,8 @@ async function init() {
   }
 }
 
-searchInput.addEventListener('input', render);
-categoryFilter.addEventListener('change', render);
-sortSelect.addEventListener('change', render);
+searchInput.addEventListener('input', handleFiltersChange);
+categoryFilter.addEventListener('change', handleFiltersChange);
+sortSelect.addEventListener('change', handleFiltersChange);
 
 init();
