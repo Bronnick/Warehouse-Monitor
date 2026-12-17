@@ -13,10 +13,10 @@
 
 ```
 index.html        розмітка сторінки
-css/styles.css    стилі, включно з мобільною версткою
-js/product.js     клас Product: needsReorder() і властивість stockValue
+css/styles.css    стилі
+js/product.js     клас Product
 js/api.js         завантаження товарів з OData з урахуванням пагінації сервера
-js/app.js         рендер таблиці й підсумків, фільтр, пошук, сортування
+js/app.js         основна логіка застосунку
 sql/queries.sql   три SQL-запити із завдання
 AI_NOTES.md       нотатки про роботу з AI
 ```
